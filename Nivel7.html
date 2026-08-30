@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Nivel 7 | Jorje Dev</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 18px;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #312e81,
+                    #111827 60%,
+                    #020617
+                );
+
+            min-height: 100vh;
+        }
+
+        .contenido {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .volver {
+            display: inline-block;
+
+            padding: 11px 17px;
+
+            color: white;
+            text-decoration: none;
+
+            background: rgba(255,255,255,0.08);
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            border-radius: 12px;
+
+            transition: 0.2s;
+        }
+
+        .volver:hover {
+            transform: translateX(-3px);
+
+            background: rgba(255,255,255,0.14);
+        }
+
+        .encabezado {
+            text-align: center;
+
+            margin: 35px 0;
+        }
+
+        .icono {
+            font-size: 70px;
+
+            animation:
+                flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+
+        }
+
+        .encabezado h1 {
+
+            font-size: 40px;
+
+            margin: 10px 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #818cf8,
+                    #c084fc,
+                    #60a5fa
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .descripcion {
+            color: #cbd5e1;
+
+            line-height: 1.6;
+        }
+
+        .puntos {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 12px 22px;
+
+            background: rgba(15,23,42,0.9);
+
+            border: 1px solid #475569;
+
+            border-radius: 18px;
+
+            line-height: 1.8;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .leccion {
+
+            margin: 22px 0;
+
+            padding: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(30,41,59,0.95),
+                    rgba(15,23,42,0.95)
+                );
+
+            border: 1px solid #334155;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        .leccion h2 {
+            margin-top: 0;
+
+            font-size: 24px;
+        }
+
+        .leccion p {
+
+            color: #cbd5e1;
+
+            line-height: 1.6;
+        }
+
+        pre {
+
+            padding: 18px;
+
+            background: #020617;
+
+            border: 1px solid #1e293b;
+
+            border-radius: 14px;
+
+            overflow-x: auto;
+
+            color: #e2e8f0;
+
+            line-height: 1.5;
+
+            font-family: monospace;
+        }
+
+        code {
+            color: #c4b5fd;
+        }
+
+        .ejemplo {
+
+            padding: 18px;
+
+            margin-top: 15px;
+
+            background: #0f172a;
+
+            border-left: 4px solid #8b5cf6;
+
+            border-radius: 10px;
+        }
+
+        textarea {
+
+            width: 100%;
+
+            min-height: 140px;
+
+            resize: vertical;
+
+            padding: 16px;
+
+            background: #020617;
+
+            color: white;
+
+            border: 1px solid #334155;
+
+            border-radius: 14px;
+
+            outline: none;
+
+            font-size: 16px;
+
+            font-family: monospace;
+        }
+
+        textarea:focus {
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(139,92,246,0.15);
+        }
+
+        button {
+
+            width: 100%;
+
+            margin-top: 15px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #6366f1,
+                    #9333ea
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(99,102,241,0.3);
+        }
+
+        .correcto {
+
+            color: #4ade80;
+
+            font-weight: bold;
+
+        }
+
+        .ayuda {
+
+            color: #fbbf24;
+
+            font-weight: bold;
+
+        }
+
+        .final {
+
+            text-align: center;
+
+            border: 2px solid #8b5cf6;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #312e81,
+                    #581c87
+                );
+        }
+
+        .final h2 {
+            font-size: 28px;
+        }
+
+        #mensajeFinal {
+
+            color: #e9d5ff;
+
+            font-weight: bold;
+
+        }
+
+        .etiqueta {
+
+            display: inline-block;
+
+            margin-bottom: 12px;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            background: #4c1d95;
+
+            color: #ddd6fe;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="contenido">
+
+
+    <a
+        href="aprender.html"
+        class="volver">
+
+        ← Volver al mapa
+
+    </a>
+
+
+    <header class="encabezado">
+
+        <div class="icono">
+            🟣
+        </div>
+
+        <h1>
+            Nivel 7 — HTML Semántico
+        </h1>
+
+        <p class="descripcion">
+
+            Aprende a organizar tus páginas
+            correctamente utilizando etiquetas
+            semánticas.
+
+        </p>
+
+        <div class="puntos">
+
+            ⭐ XP:
+            <span id="puntos">0</span>
+
+            <br>
+
+            🎯 Retos:
+            <span id="contador">0</span>/2
+
+        </div>
+
+    </header>
+
+
+    <!-- LECCIÓN -->
+
+    <div class="leccion">
+
+        <span class="etiqueta">
+            📚 LECCIÓN
+        </span>
+
+        <h2>
+            🧠 ¿Qué es HTML semántico?
+        </h2>
+
+        <p>
+
+            HTML semántico significa utilizar
+            etiquetas que describen claramente
+            qué tipo de contenido contienen.
+
+        </p>
+
+        <p>
+
+            Esto hace que nuestras páginas sean
+            más organizadas y fáciles de entender.
+
+        </p>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <div class="leccion">
+
+        <h2>
+            🏠 &lt;header&gt;
+        </h2>
+
+        <p>
+
+            La etiqueta
+            <strong>&lt;header&gt;</strong>
+            representa la cabecera de una página
+            o de una sección.
+
+        </p>
+
+        <pre>
+&lt;header&gt;
+    &lt;h1&gt;Mi página&lt;/h1&gt;
+&lt;/header&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- NAV -->
+
+    <div class="leccion">
+
+        <h2>
+            🧭 &lt;nav&gt;
+        </h2>
+
+        <p>
+
+            La etiqueta
+            <strong>&lt;nav&gt;</strong>
+            se utiliza para contener enlaces
+            de navegación.
+
+        </p>
+
+        <pre>
+&lt;nav&gt;
+    &lt;a href="index.html"&gt;Inicio&lt;/a&gt;
+    &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;
+&lt;/nav&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="leccion">
+
+        <h2>
+            📄 &lt;main&gt;
+        </h2>
+
+        <p>
+
+            <strong>&lt;main&gt;</strong>
+            contiene el contenido principal
+            de una página.
+
+        </p>
+
+        <pre>
+&lt;main&gt;
+
+    &lt;h2&gt;Bienvenido&lt;/h2&gt;
+
+    &lt;p&gt;
+        Este es el contenido principal.
+    &lt;/p&gt;
+
+&lt;/main&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- SECTION -->
+
+    <div class="leccion">
+
+        <h2>
+            📦 &lt;section&gt;
+        </h2>
+
+        <p>
+
+            Una
+            <strong>&lt;section&gt;</strong>
+            permite dividir el contenido
+            en diferentes secciones.
+
+        </p>
+
+        <pre>
+&lt;section&gt;
+
+    &lt;h2&gt;Mis proyectos&lt;/h2&gt;
+
+    &lt;p&gt;
+        Aquí están mis proyectos.
+    &lt;/p&gt;
+
+&lt;/section&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- RETO 1 -->
+
+    <div class="leccion">
+
+        <span class="etiqueta">
+            🎯 RETO 1
+        </span>
+
+        <h2>
+            🧩 Crea una cabecera
+        </h2>
+
+        <p>
+
+            Escribe un código que utilice
+            <strong>&lt;header&gt;</strong>
+            y coloque dentro un
+            <strong>&lt;h1&gt;</strong>.
+
+        </p>
+
+        <div class="ejemplo">
+
+            💡 Ejemplo:
+
+            <br><br>
+
+            <code>
+                &lt;header&gt; ... &lt;/header&gt;
+            </code>
+
+        </div>
+
+        <textarea
+            id="reto1"
+            placeholder="Escribe tu código aquí..."></textarea>
+
+        <button
+            onclick="comprobarReto1()">
+
+            ✅ Comprobar reto 1
+
+        </button>
+
+        <p id="resultado1"></p>
+
+    </div>
+
+
+    <!-- ARTICLE -->
+
+    <div class="leccion">
+
+        <h2>
+            📰 &lt;article&gt;
+        </h2>
+
+        <p>
+
+            La etiqueta
+            <strong>&lt;article&gt;</strong>
+            representa contenido independiente,
+            como una noticia o publicación.
+
+        </p>
+
+        <pre>
+&lt;article&gt;
+
+    &lt;h2&gt;Mi noticia&lt;/h2&gt;
+
+    &lt;p&gt;
+        Una noticia interesante.
+    &lt;/p&gt;
+
+&lt;/article&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="leccion">
+
+        <h2>
+            👣 &lt;footer&gt;
+        </h2>
+
+        <p>
+
+            <strong>&lt;footer&gt;</strong>
+            representa el pie de página.
+
+        </p>
+
+        <pre>
+&lt;footer&gt;
+
+    &lt;p&gt;
+        © 2026 Jorje Dev
+    &lt;/p&gt;
+
+&lt;/footer&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- RETO 2 -->
+
+    <div class="leccion">
+
+        <span class="etiqueta">
+            🎯 RETO 2
+        </span>
+
+        <h2>
+            🏗️ Construye una sección
+        </h2>
+
+        <p>
+
+            Escribe una
+            <strong>&lt;section&gt;</strong>
+            que contenga un
+            <strong>&lt;h2&gt;</strong>
+            y un
+            <strong>&lt;p&gt;</strong>.
+
+        </p>
+
+        <textarea
+            id="reto2"
+            placeholder="Escribe tu código aquí..."></textarea>
+
+        <button
+            onclick="comprobarReto2()">
+
+            ✅ Comprobar reto 2
+
+        </button>
+
+        <p id="resultado2"></p>
+
+    </div>
+
+
+    <!-- FINAL -->
+
+    <div class="leccion final">
+
+        <h2>
+            🏆 Nivel 7
+        </h2>
+
+        <p>
+
+            Aprende a utilizar HTML semántico
+            para construir páginas mejor
+            organizadas.
+
+        </p>
+
+        <p id="mensajeFinal">
+
+            Completa los dos retos para
+            desbloquear el siguiente nivel.
+
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* XP */
+
+let puntos =
+    Number(
+        localStorage.getItem(
+            "puntosJorjeDev"
+        )
+    ) || 0;
+
+
+/* RETOS */
+
+let reto1 =
+    localStorage.getItem(
+        "nivel7Reto1"
+    ) === "true";
+
+
+let reto2 =
+    localStorage.getItem(
+        "nivel7Reto2"
+    ) === "true";
+
+
+document.getElementById(
+    "puntos"
+).textContent = puntos;
+
+
+actualizar();
+
+
+/* RETO 1 */
+
+function comprobarReto1() {
+
+    let codigo =
+        document.getElementById(
+            "reto1"
+        ).value.toLowerCase();
+
+
+    let resultado =
+        document.getElementById(
+            "resultado1"
+        );
+
+
+    if (
+
+        codigo.includes("<header") &&
+
+        codigo.includes("</header>") &&
+
+        codigo.includes("<h1") &&
+
+        codigo.includes("</h1>")
+
+    ) {
+
+        if (!reto1) {
+
+            puntos += 10;
+
+            reto1 = true;
+
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+
+            localStorage.setItem(
+                "nivel7Reto1",
+                "true"
+            );
+
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+        } else {
+
+            resultado.textContent =
+                "✅ Ya habías completado este reto.";
+
+        }
+
+
+        resultado.className =
+            "correcto";
+
+
+        actualizar();
+
+    } else {
+
+        resultado.innerHTML =
+            "💡 Pista: necesitas &lt;header&gt;, &lt;/header&gt;, &lt;h1&gt; y &lt;/h1&gt;.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* RETO 2 */
+
+function comprobarReto2() {
+
+    let codigo =
+        document.getElementById(
+            "reto2"
+        ).value.toLowerCase();
+
+
+    let resultado =
+        document.getElementById(
+            "resultado2"
+        );
+
+
+    if (
+
+        codigo.includes("<section") &&
+
+        codigo.includes("</section>") &&
+
+        codigo.includes("<h2") &&
+
+        codigo.includes("</h2>") &&
+
+        codigo.includes("<p") &&
+
+        codigo.includes("</p>")
+
+    ) {
+
+        if (!reto2) {
+
+            puntos += 10;
+
+            reto2 = true;
+
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+
+            localStorage.setItem(
+                "nivel7Reto2",
+                "true"
+            );
+
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+        } else {
+
+            resultado.textContent =
+                "✅ Ya habías completado este reto.";
+
+        }
+
+
+        resultado.className =
+            "correcto";
+
+
+        actualizar();
+
+    } else {
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;section&gt;, &lt;h2&gt; y &lt;p&gt;.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* ACTUALIZAR */
+
+function actualizar() {
+
+    let completados = 0;
+
+
+    if (reto1)
+        completados++;
+
+
+    if (reto2)
+        completados++;
+
+
+    document.getElementById(
+        "contador"
+    ).textContent =
+        completados;
+
+
+    if (
+        reto1 &&
+        reto2
+    ) {
+
+        document.getElementById(
+            "mensajeFinal"
+        ).textContent =
+            "🏆 ¡Nivel 7 completado! Ya dominas las etiquetas semánticas.";
+
+    }
+
+}
+
+
+</script>
+
+</body>
+
+</html>

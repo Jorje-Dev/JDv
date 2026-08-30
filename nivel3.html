@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Nivel 3 | Jorje Dev</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 18px;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #111827,
+                #7c2d12,
+                #c2410c
+            );
+
+            color: white;
+        }
+
+        .contenido {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .volver {
+            display: inline-block;
+
+            padding: 10px 16px;
+
+            background-color: #374151;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            transition: 0.2s;
+        }
+
+        .volver:hover {
+            background-color: #4b5563;
+            transform: translateY(-2px);
+        }
+
+        .encabezado {
+            text-align: center;
+
+            margin: 30px 0;
+        }
+
+        .encabezado h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .encabezado p {
+            color: #fed7aa;
+        }
+
+        .puntos {
+            display: inline-block;
+
+            padding: 12px 22px;
+
+            margin-top: 10px;
+
+            background-color: #374151;
+
+            border: 1px solid #57534e;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .leccion {
+            background-color: rgba(31,41,55,0.95);
+
+            padding: 25px;
+
+            margin: 20px 0;
+
+            border-radius: 20px;
+
+            border: 1px solid #4b5563;
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .leccion h2 {
+            margin-top: 0;
+        }
+
+        .leccion p {
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        pre {
+            background-color: #111827;
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            overflow-x: auto;
+
+            border: 1px solid #374151;
+
+            color: #e5e7eb;
+        }
+
+        img {
+            display: block;
+
+            width: 300px;
+
+            max-width: 100%;
+
+            margin: 20px auto;
+
+            border-radius: 20px;
+
+            border: 2px solid #ea580c;
+        }
+
+        textarea {
+            width: 100%;
+
+            min-height: 130px;
+
+            padding: 15px;
+
+            border: 1px solid #374151;
+
+            border-radius: 12px;
+
+            background-color: #111827;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-family: monospace;
+
+            resize: vertical;
+
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #f97316;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ea580c,
+                    #f97316
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+
+            filter: brightness(1.1);
+        }
+
+        .correcto {
+            color: #22c55e;
+
+            font-weight: bold;
+
+            padding: 10px;
+
+            background: rgba(34,197,94,0.1);
+
+            border-radius: 10px;
+        }
+
+        .ayuda {
+            color: #fbbf24;
+
+            font-weight: bold;
+
+            padding: 10px;
+
+            background: rgba(251,191,36,0.1);
+
+            border-radius: 10px;
+        }
+
+        .final {
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #7c2d12,
+                    #9a3412
+                );
+
+            border: 2px solid #ea580c;
+        }
+
+        #botonNivel4 {
+            display: none;
+        }
+
+        .separador {
+            height: 1px;
+
+            background: #374151;
+
+            margin: 20px 0;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenido">
+
+
+    <a
+        href="aprender.html"
+        class="volver">
+
+        ← Volver a aprender
+
+    </a>
+
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+        <h1>
+            🔴 Nivel 3
+        </h1>
+
+        <p>
+            🖼️ Imágenes y 🔘 botones
+        </p>
+
+
+        <div class="puntos">
+
+            ⭐ Puntos:
+            <span id="puntos">0</span>
+
+            <br>
+
+            🎯 Retos:
+            <span id="contador">0</span>/2
+
+        </div>
+
+    </header>
+
+
+    <!-- LECCIÓN IMÁGENES -->
+
+    <div class="leccion">
+
+        <h2>
+            🖼️ Imágenes
+        </h2>
+
+        <p>
+
+            Para colocar una imagen
+            utilizamos la etiqueta
+            <strong>&lt;img&gt;</strong>.
+
+        </p>
+
+
+        <pre>
+&lt;img src="imagen.jpg" alt="Mi imagen"&gt;
+        </pre>
+
+
+        <p>
+            El atributo <strong>src</strong>
+            indica dónde está la imagen.
+        </p>
+
+        <p>
+            El atributo <strong>alt</strong>
+            proporciona una descripción
+            de la imagen.
+        </p>
+
+
+        <img
+            src="https://placehold.co/300x200"
+            alt="Imagen de ejemplo">
+
+    </div>
+
+
+    <!-- RETO 1 -->
+
+    <div class="leccion">
+
+        <h2>
+            🎯 Reto 1
+        </h2>
+
+        <p>
+
+            Escribe una etiqueta
+            <strong>&lt;img&gt;</strong>
+            utilizando
+            <strong>src</strong>.
+
+        </p>
+
+
+        <pre>
+Ejemplo:
+
+&lt;img src="foto.jpg"&gt;
+        </pre>
+
+
+        <textarea
+            id="reto1"
+            placeholder="Escribe aquí tu código..."></textarea>
+
+
+        <button
+            onclick="comprobarReto1()">
+
+            ✅ Comprobar reto
+
+        </button>
+
+
+        <p id="resultado1"></p>
+
+    </div>
+
+
+    <!-- LECCIÓN BOTONES -->
+
+    <div class="leccion">
+
+        <h2>
+            🔘 Botones
+        </h2>
+
+        <p>
+
+            Para crear un botón
+            utilizamos la etiqueta
+            <strong>&lt;button&gt;</strong>.
+
+        </p>
+
+
+        <pre>
+&lt;button&gt;
+    Haz clic
+&lt;/button&gt;
+        </pre>
+
+
+        <p>
+            Los botones permiten al usuario
+            realizar diferentes acciones.
+        </p>
+
+
+        <button
+            onclick="alert('🎉 ¡Muy bien!')">
+
+            👆 Probar botón
+
+        </button>
+
+    </div>
+
+
+    <!-- RETO 2 -->
+
+    <div class="leccion">
+
+        <h2>
+            🎯 Reto 2
+        </h2>
+
+        <p>
+
+            Escribe un botón utilizando
+            <strong>&lt;button&gt;</strong>.
+
+        </p>
+
+
+        <pre>
+Ejemplo:
+
+&lt;button&gt;
+    Mi botón
+&lt;/button&gt;
+        </pre>
+
+
+        <textarea
+            id="reto2"
+            placeholder="Escribe aquí tu código..."></textarea>
+
+
+        <button
+            onclick="comprobarReto2()">
+
+            ✅ Comprobar reto
+
+        </button>
+
+
+        <p id="resultado2"></p>
+
+    </div>
+
+
+    <!-- FINAL DEL NIVEL -->
+
+    <div class="leccion final">
+
+        <h2 id="tituloFinal">
+
+            🏆 Nivel 3
+
+        </h2>
+
+
+        <p id="mensajeFinal">
+
+            Completa los dos retos
+            para desbloquear el Nivel 4.
+
+        </p>
+
+
+        <button
+            id="botonNivel4"
+            onclick="irNivel4()">
+
+            🚀 Pasar al Nivel 4
+
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   DATOS DEL JUGADOR
+========================= */
+
+
+let puntos =
+    Number(
+        localStorage.getItem(
+            "puntosJorjeDev"
+        )
+    ) || 0;
+
+
+let reto1 =
+    localStorage.getItem(
+        "nivel3Reto1"
+    ) === "true";
+
+
+let reto2 =
+    localStorage.getItem(
+        "nivel3Reto2"
+    ) === "true";
+
+
+document.getElementById(
+    "puntos"
+).textContent = puntos;
+
+
+/* =========================
+   ACTUALIZAR NIVEL
+========================= */
+
+
+actualizar();
+
+
+/* =========================
+   RETO 1
+========================= */
+
+
+function comprobarReto1() {
+
+
+    let codigo =
+        document.getElementById(
+            "reto1"
+        ).value;
+
+
+    let resultado =
+        document.getElementById(
+            "resultado1"
+        );
+
+
+    let codigoMinuscula =
+        codigo.toLowerCase();
+
+
+    if (
+        codigoMinuscula.includes("<img") &&
+        codigoMinuscula.includes("src")
+    ) {
+
+
+        if (!reto1) {
+
+
+            puntos += 10;
+
+            reto1 = true;
+
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+
+            localStorage.setItem(
+                "nivel3Reto1",
+                "true"
+            );
+
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+
+        } else {
+
+
+            resultado.textContent =
+                "✅ Ya completaste este reto.";
+
+
+        }
+
+
+        resultado.className =
+            "correcto";
+
+
+        actualizar();
+
+
+    } else {
+
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;img&gt; y src.";
+
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* =========================
+   RETO 2
+========================= */
+
+
+function comprobarReto2() {
+
+
+    let codigo =
+        document.getElementById(
+            "reto2"
+        ).value;
+
+
+    let resultado =
+        document.getElementById(
+            "resultado2"
+        );
+
+
+    let codigoMinuscula =
+        codigo.toLowerCase();
+
+
+    if (
+        codigoMinuscula.includes("<button") &&
+        codigoMinuscula.includes("</button>")
+    ) {
+
+
+        if (!reto2) {
+
+
+            puntos += 10;
+
+            reto2 = true;
+
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+
+            localStorage.setItem(
+                "nivel3Reto2",
+                "true"
+            );
+
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+
+        } else {
+
+
+            resultado.textContent =
+                "✅ Ya completaste este reto.";
+
+
+        }
+
+
+        resultado.className =
+            "correcto";
+
+
+        actualizar();
+
+
+    } else {
+
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;button&gt; y &lt;/button&gt;.";
+
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* =========================
+   ACTUALIZAR PROGRESO
+========================= */
+
+
+function actualizar() {
+
+
+    let completados = 0;
+
+
+    if (reto1) {
+        completados++;
+    }
+
+
+    if (reto2) {
+        completados++;
+    }
+
+
+    document.getElementById(
+        "contador"
+    ).textContent =
+        completados;
+
+
+    /* NIVEL COMPLETADO */
+
+    if (
+        reto1 &&
+        reto2
+    ) {
+
+
+        document.getElementById(
+            "tituloFinal"
+        ).textContent =
+            "🎉 ¡Nivel 3 completado!";
+
+
+        document.getElementById(
+            "mensajeFinal"
+        ).textContent =
+            "🔥 Excelente. Has desbloqueado el Nivel 4.";
+
+
+        document.getElementById(
+            "botonNivel4"
+        ).style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =========================
+   IR AL NIVEL 4
+========================= */
+
+
+function irNivel4() {
+
+    window.location.href =
+        "nivel4.html";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

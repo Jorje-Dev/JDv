@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aprender | Jorje Dev</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:white;
+min-height:100vh;
+
+background:
+radial-gradient(circle at top,#1e3a8a,#0f172a 55%,#020617);
+}
+
+.contenedor{
+width:100%;
+max-width:750px;
+margin:auto;
+padding:25px 18px 70px;
+}
+
+.volver{
+display:inline-block;
+padding:10px 16px;
+border-radius:12px;
+
+color:white;
+text-decoration:none;
+
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.12);
+}
+
+.encabezado{
+text-align:center;
+margin:35px 0;
+}
+
+.logo{
+font-size:70px;
+animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+}
+
+h1{
+font-size:45px;
+margin:5px 0;
+
+background:
+linear-gradient(90deg,#60a5fa,#a78bfa,#60a5fa);
+
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.descripcion{
+color:#cbd5e1;
+line-height:1.5;
+}
+
+.xp{
+margin:25px auto;
+max-width:450px;
+padding:17px;
+
+background:rgba(15,23,42,.9);
+
+border:1px solid #334155;
+border-radius:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.xp-texto{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+font-weight:bold;
+}
+
+.barra{
+height:11px;
+background:#1e293b;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progreso{
+height:100%;
+width:0%;
+
+background:
+linear-gradient(90deg,#2563eb,#8b5cf6);
+
+transition:width .5s;
+}
+
+.titulo{
+text-align:center;
+margin:40px 0 20px;
+}
+
+.titulo p{
+color:#94a3b8;
+}
+
+.mapa{
+position:relative;
+}
+
+.camino{
+position:absolute;
+left:50%;
+top:40px;
+bottom:40px;
+
+width:5px;
+
+transform:translateX(-50%);
+
+background:
+repeating-linear-gradient(
+to bottom,
+#475569 0 12px,
+transparent 12px 22px
+);
+
+border-radius:10px;
+}
+
+.nivel{
+position:relative;
+z-index:1;
+
+width:88%;
+margin:25px auto;
+padding:22px;
+
+border-radius:22px;
+
+background:
+linear-gradient(
+145deg,
+rgba(30,41,59,.97),
+rgba(15,23,42,.97)
+);
+
+border:1px solid #334155;
+
+box-shadow:0 12px 30px rgba(0,0,0,.35);
+
+transition:.2s;
+}
+
+.nivel:hover{
+transform:translateY(-4px);
+}
+
+.nivel.activo{
+border:2px solid #2563eb;
+}
+
+.nivel.completado{
+border:2px solid #22c55e;
+}
+
+.nivel.bloqueado{
+opacity:.45;
+}
+
+.icono{
+font-size:42px;
+}
+
+.nivel h3{
+font-size:23px;
+margin:10px 0;
+}
+
+.nivel p{
+color:#cbd5e1;
+line-height:1.5;
+}
+
+.estado{
+display:inline-block;
+
+padding:6px 12px;
+margin:5px 0 10px;
+
+border-radius:20px;
+
+background:#334155;
+
+font-size:13px;
+font-weight:bold;
+}
+
+.activo .estado{
+background:#1d4ed8;
+}
+
+.completado .estado{
+background:#15803d;
+}
+
+.boton{
+width:100%;
+padding:14px;
+
+border:none;
+border-radius:13px;
+
+background:
+linear-gradient(90deg,#2563eb,#7c3aed);
+
+color:white;
+
+font-size:16px;
+font-weight:bold;
+
+cursor:pointer;
+}
+
+.boton:disabled{
+background:#374151;
+cursor:not-allowed;
+}
+
+.futuros{
+margin-top:50px;
+}
+
+.futuros h2{
+text-align:center;
+}
+
+.curso{
+padding:22px;
+margin:15px 0;
+
+border-radius:20px;
+
+background:rgba(15,23,42,.8);
+
+border:1px solid #334155;
+}
+
+.etiqueta{
+display:inline-block;
+
+padding:6px 10px;
+
+border-radius:20px;
+
+background:#374151;
+
+font-size:12px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<a href="index.html" class="volver">
+← Inicio
+</a>
+
+<header class="encabezado">
+
+<div class="logo">🐵💻</div>
+
+<h1>JORJE DEV</h1>
+
+<p class="descripcion">
+🗺️ Tu camino para aprender programación.
+<br>
+Completa niveles, gana XP y desbloquea nuevas aventuras.
+</p>
+
+<div class="xp">
+
+<div class="xp-texto">
+<span>⭐ XP</span>
+<span id="puntos">0</span>
+</div>
+
+<div class="barra">
+<div id="progreso" class="progreso"></div>
+</div>
+
+</div>
+
+</header>
+
+<div class="titulo">
+
+<h2>🗺️ Mapa de aprendizaje</h2>
+
+<p>🌐 Curso de HTML — 10 niveles</p>
+
+</div>
+
+<div class="mapa">
+
+<div class="camino"></div>
+
+<!-- NIVEL 1 -->
+<div id="nivel1" class="nivel activo">
+<div class="icono">🟢</div>
+<h3>Nivel 1 — Los comienzos</h3>
+<p>Títulos y párrafos en HTML.</p>
+<span id="estado1" class="estado">🚀 Disponible</span>
+<button class="boton" onclick="irNivel(1)">▶ Entrar al Nivel 1</button>
+</div>
+
+<!-- NIVEL 2 -->
+<div id="nivel2" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 2 — Explorador</h3>
+<p>Listas y enlaces.</p>
+<span id="estado2" class="estado">🔒 Bloqueado</span>
+<button id="boton2" class="boton" disabled onclick="irNivel(2)">🔒 Completa el Nivel 1</button>
+</div>
+
+<!-- NIVEL 3 -->
+<div id="nivel3" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 3 — Constructor</h3>
+<p>Imágenes y botones.</p>
+<span id="estado3" class="estado">🔒 Bloqueado</span>
+<button id="boton3" class="boton" disabled onclick="irNivel(3)">🔒 Completa el Nivel 2</button>
+</div>
+
+<!-- NIVEL 4 -->
+<div id="nivel4" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 4 — Explorador web</h3>
+<p>Aprende nuevas herramientas de HTML.</p>
+<span id="estado4" class="estado">🔒 Bloqueado</span>
+<button id="boton4" class="boton" disabled onclick="irNivel(4)">🔒 Completa el Nivel 3</button>
+</div>
+
+<!-- NIVEL 5 -->
+<div id="nivel5" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 5 — Formularios</h3>
+<p>Aprende a crear formularios interactivos.</p>
+<span id="estado5" class="estado">🔒 Bloqueado</span>
+<button id="boton5" class="boton" disabled onclick="irNivel(5)">🔒 Completa el Nivel 4</button>
+</div>
+
+<!-- NIVEL 6 -->
+<div id="nivel6" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 6 — Tablas</h3>
+<p>Organiza información utilizando tablas HTML.</p>
+<span id="estado6" class="estado">🔒 Bloqueado</span>
+<button id="boton6" class="boton" disabled onclick="irNivel(6)">🔒 Completa el Nivel 5</button>
+</div>
+
+<!-- NIVEL 7 -->
+<div id="nivel7" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 7 — HTML semántico</h3>
+<p>Aprende a estructurar páginas correctamente.</p>
+<span id="estado7" class="estado">🔒 Bloqueado</span>
+<button id="boton7" class="boton" disabled onclick="irNivel(7)">🔒 Completa el Nivel 6</button>
+</div>
+
+<!-- NIVEL 8 -->
+<div id="nivel8" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 8 — Multimedia</h3>
+<p>Trabaja con audio, vídeo y contenido multimedia.</p>
+<span id="estado8" class="estado">🔒 Bloqueado</span>
+<button id="boton8" class="boton" disabled onclick="irNivel(8)">🔒 Completa el Nivel 7</button>
+</div>
+
+<!-- NIVEL 9 -->
+<div id="nivel9" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 9 — HTML avanzado</h3>
+<p>Combina tus conocimientos para crear páginas completas.</p>
+<span id="estado9" class="estado">🔒 Bloqueado</span>
+<button id="boton9" class="boton" disabled onclick="irNivel(9)">🔒 Completa el Nivel 8</button>
+</div>
+
+<!-- NIVEL 10 -->
+<div id="nivel10" class="nivel bloqueado">
+<div class="icono">🔒</div>
+<h3>Nivel 10 — Maestro HTML</h3>
+<p>Demuestra todo lo aprendido en un desafío final.</p>
+<span id="estado10" class="estado">🔒 Bloqueado</span>
+<button id="boton10" class="boton" disabled onclick="irNivel(10)">🔒 Completa el Nivel 9</button>
+</div>
+
+</div>
+
+<section class="futuros">
+
+<h2>🌟 Próximas aventuras</h2>
+
+<div class="curso">
+<h3>🎨 CSS</h3>
+<p>Aprende diseño, colores, animaciones y estilos.</p>
+<span class="etiqueta">🔒 PRÓXIMAMENTE</span>
+</div>
+
+<div class="curso">
+<h3>⚡ JavaScript</h3>
+<p>Aprende a crear páginas interactivas y dinámicas.</p>
+<span class="etiqueta">🔒 PRÓXIMAMENTE</span>
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+let puntos =
+Number(localStorage.getItem("puntosJorjeDev")) || 0;
+
+document.getElementById("puntos").textContent = puntos;
+
+/*
+Cada nivel tiene dos retos.
+Cuando ambos están completos,
+se desbloquea el siguiente.
+*/
+
+for(let nivel = 1; nivel <= 10; nivel++){
+
+let anterior = nivel - 1;
+
+if(nivel === 1){
+activarNivel(1);
+continue;
+}
+
+let reto1 =
+localStorage.getItem(
+`nivel${anterior}Reto1`
+) === "true";
+
+let reto2 =
+localStorage.getItem(
+`nivel${anterior}Reto2`
+) === "true";
+
+if(reto1 && reto2){
+
+activarNivel(nivel);
+
+}
+
+}
+
+actualizarXP();
+
+
+function activarNivel(numero){
+
+let tarjeta =
+document.getElementById(`nivel${numero}`);
+
+if(!tarjeta) return;
+
+tarjeta.classList.remove("bloqueado");
+tarjeta.classList.add("activo");
+
+let estado =
+document.getElementById(`estado${numero}`);
+
+let boton =
+document.getElementById(`boton${numero}`);
+
+if(estado){
+estado.textContent = "🚀 Disponible";
+}
+
+if(boton){
+boton.disabled = false;
+boton.textContent =
+`▶ Entrar al Nivel ${numero}`;
+}
+
+}
+
+
+function actualizarXP(){
+
+/*
+10 niveles × 2 retos × 10 XP
+= 200 XP máximo
+*/
+
+let porcentaje =
+Math.min((puntos / 200) * 100,100);
+
+document.getElementById("progreso")
+.style.width = porcentaje + "%";
+
+}
+
+
+function irNivel(numero){
+
+window.location.href =
+`nivel${numero}.html`;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,792 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Nivel 4 | Jorje Dev</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 25px 18px 60px;
+
+        font-family: Arial, sans-serif;
+
+        color: white;
+
+        min-height: 100vh;
+
+        background:
+            radial-gradient(
+                circle at top,
+                #1e40af,
+                #111827 55%,
+                #020617
+            );
+    }
+
+    .contenido {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .volver {
+        display: inline-block;
+
+        padding: 11px 17px;
+
+        color: white;
+
+        text-decoration: none;
+
+        background: rgba(255,255,255,0.08);
+
+        border: 1px solid rgba(255,255,255,0.15);
+
+        border-radius: 12px;
+
+        transition: 0.2s;
+    }
+
+    .volver:hover {
+        background: rgba(255,255,255,0.15);
+
+        transform: translateX(-3px);
+    }
+
+    .encabezado {
+        text-align: center;
+
+        margin: 35px 0;
+    }
+
+    .icono-principal {
+        font-size: 70px;
+
+        animation: flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-9px);
+        }
+
+    }
+
+    h1 {
+        margin: 8px 0;
+
+        font-size: 42px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #60a5fa,
+                #a78bfa,
+                #60a5fa
+            );
+
+        -webkit-background-clip: text;
+
+        color: transparent;
+    }
+
+    .subtitulo {
+        color: #cbd5e1;
+
+        line-height: 1.6;
+    }
+
+    .puntos {
+        display: inline-block;
+
+        margin-top: 15px;
+
+        padding: 12px 22px;
+
+        background: rgba(15,23,42,0.85);
+
+        border: 1px solid #334155;
+
+        border-radius: 20px;
+
+        font-weight: bold;
+
+        box-shadow:
+            0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .leccion {
+        margin: 22px 0;
+
+        padding: 25px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(30,41,59,0.95),
+                rgba(15,23,42,0.95)
+            );
+
+        border: 1px solid #334155;
+
+        border-radius: 22px;
+
+        box-shadow:
+            0 12px 30px rgba(0,0,0,0.3);
+
+        animation: aparecer 0.5s ease;
+    }
+
+    @keyframes aparecer {
+
+        from {
+            opacity: 0;
+
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+    }
+
+    .leccion h2 {
+        margin-top: 0;
+    }
+
+    .leccion p {
+        color: #cbd5e1;
+
+        line-height: 1.6;
+    }
+
+    pre {
+        padding: 17px;
+
+        overflow-x: auto;
+
+        background: #020617;
+
+        border: 1px solid #1e293b;
+
+        border-radius: 14px;
+
+        color: #93c5fd;
+
+        line-height: 1.6;
+    }
+
+    .tabla-ejemplo {
+        width: 100%;
+
+        margin: 20px 0;
+
+        border-collapse: collapse;
+
+        overflow: hidden;
+    }
+
+    .tabla-ejemplo th,
+    .tabla-ejemplo td {
+        padding: 12px;
+
+        border: 1px solid #475569;
+
+        text-align: center;
+    }
+
+    .tabla-ejemplo th {
+        background: #1d4ed8;
+    }
+
+    .tabla-ejemplo td {
+        background: #1e293b;
+    }
+
+    textarea {
+        width: 100%;
+
+        min-height: 130px;
+
+        padding: 15px;
+
+        resize: vertical;
+
+        border: 1px solid #334155;
+
+        border-radius: 14px;
+
+        outline: none;
+
+        background: #020617;
+
+        color: white;
+
+        font-size: 16px;
+
+        font-family: monospace;
+    }
+
+    textarea:focus {
+        border-color: #3b82f6;
+
+        box-shadow:
+            0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    button {
+        width: 100%;
+
+        margin-top: 15px;
+
+        padding: 14px;
+
+        border: none;
+
+        border-radius: 13px;
+
+        color: white;
+
+        background:
+            linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+
+        font-size: 16px;
+
+        font-weight: bold;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+
+        filter: brightness(1.1);
+    }
+
+    .correcto {
+        color: #4ade80;
+
+        font-weight: bold;
+    }
+
+    .ayuda {
+        color: #fbbf24;
+
+        font-weight: bold;
+    }
+
+    .final {
+        display: none;
+
+        text-align: center;
+
+        border: 2px solid #22c55e;
+
+        background:
+            linear-gradient(
+                145deg,
+                #14532d,
+                #052e16
+            );
+    }
+
+    .final h2 {
+        color: #86efac;
+    }
+
+    .siguiente {
+        background:
+            linear-gradient(
+                90deg,
+                #16a34a,
+                #059669
+            );
+    }
+
+</style>
+
+</head><body><div class="contenido"><a href="aprender.html" class="volver">
+    ← Volver al mapa
+</a>
+
+
+<header class="encabezado">
+
+    <div class="icono-principal">
+        🔵
+    </div>
+
+    <h1>
+        Nivel 4
+    </h1>
+
+    <p class="subtitulo">
+        📊 Aprende a crear tablas en HTML
+        <br>
+        ¡Ahora vamos a organizar información!
+    </p>
+
+    <div class="puntos">
+
+        ⭐ XP:
+        <span id="puntos">0</span>
+
+        &nbsp; | &nbsp;
+
+        🎯 Retos:
+        <span id="contador">0</span>/2
+
+    </div>
+
+</header>
+
+
+<!-- LECCIÓN -->
+
+<div class="leccion">
+
+    <h2>
+        📊 ¿Qué es una tabla?
+    </h2>
+
+    <p>
+        Una tabla sirve para organizar
+        información en filas y columnas.
+    </p>
+
+    <p>
+        En HTML utilizamos
+        <strong>&lt;table&gt;</strong>
+        para crearla.
+    </p>
+
+</div>
+
+
+<!-- EJEMPLO -->
+
+<div class="leccion">
+
+    <h2>
+        💻 Estructura básica
+    </h2>
+
+    <p>
+        Una tabla utiliza diferentes etiquetas:
+    </p>
+
+    <ul>
+
+        <li>
+            <strong>&lt;table&gt;</strong>
+            → crea la tabla.
+        </li>
+
+        <li>
+            <strong>&lt;tr&gt;</strong>
+            → crea una fila.
+        </li>
+
+        <li>
+            <strong>&lt;th&gt;</strong>
+            → crea un encabezado.
+        </li>
+
+        <li>
+            <strong>&lt;td&gt;</strong>
+            → crea una celda.
+        </li>
+
+    </ul>
+
+    <pre>
+
+<table>
+
+&lt;tr&gt;
+    &lt;th&gt;Nombre&lt;/th&gt;
+    &lt;th&gt;Edad&lt;/th&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+    &lt;td&gt;Juan&lt;/td&gt;
+    &lt;td&gt;15&lt;/td&gt;
+&lt;/tr&gt;
+
+</table>
+</pre>
+
+</div>
+
+
+<!-- TABLA -->
+
+<div class="leccion">
+
+    <h2>
+        👀 Mira el resultado
+    </h2>
+
+    <table class="tabla-ejemplo">
+
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+        </tr>
+
+        <tr>
+            <td>Juan</td>
+            <td>15</td>
+        </tr>
+
+        <tr>
+            <td>Laura</td>
+            <td>16</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+<!-- RETO 1 -->
+
+<div class="leccion">
+
+    <h2>
+        🎯 Reto 1
+    </h2>
+
+    <p>
+        Escribe una fila de tabla utilizando
+        <strong>&lt;tr&gt;</strong>
+        y una celda utilizando
+        <strong>&lt;td&gt;</strong>.
+    </p>
+
+    <textarea
+        id="reto1"
+        placeholder="Escribe tu código aquí...">
+    </textarea>
+
+    <button onclick="comprobarReto1()">
+        ✅ Comprobar reto
+    </button>
+
+    <p id="resultado1"></p>
+
+</div>
+
+
+<!-- SEGUNDA LECCIÓN -->
+
+<div class="leccion">
+
+    <h2>
+        🏷️ Encabezados de tabla
+    </h2>
+
+    <p>
+        La etiqueta
+        <strong>&lt;th&gt;</strong>
+        sirve para crear los encabezados
+        de las columnas.
+    </p>
+
+    <pre>
+
+<tr>
+
+&lt;th&gt;Producto&lt;/th&gt;
+
+&lt;th&gt;Precio&lt;/th&gt;
+
+</tr>
+</pre>
+
+</div>
+
+
+<!-- RETO 2 -->
+
+<div class="leccion">
+
+    <h2>
+        🎯 Reto 2
+    </h2>
+
+    <p>
+        Crea un encabezado utilizando
+        <strong>&lt;th&gt;</strong>.
+    </p>
+
+    <textarea
+        id="reto2"
+        placeholder="Ejemplo: &lt;th&gt;Producto&lt;/th&gt;">
+    </textarea>
+
+    <button onclick="comprobarReto2()">
+        ✅ Comprobar reto
+    </button>
+
+    <p id="resultado2"></p>
+
+</div>
+
+
+<!-- FINAL -->
+
+<div
+    id="final"
+    class="leccion final">
+
+    <h2>
+        🎉 ¡Nivel 4 completado!
+    </h2>
+
+    <p>
+        Ya sabes crear tablas básicas
+        en HTML.
+    </p>
+
+    <p>
+        ⭐ Has conseguido
+        <strong>20 XP</strong>.
+    </p>
+
+    <button
+        class="siguiente"
+        onclick="irNivel5()">
+
+        🚀 Pasar al Nivel 5
+
+    </button>
+
+</div>
+
+</div><script>
+
+let puntos =
+    Number(
+        localStorage.getItem(
+            "puntosJorjeDev"
+        )
+    ) || 0;
+
+
+let reto1 =
+    localStorage.getItem(
+        "nivel4Reto1"
+    ) === "true";
+
+
+let reto2 =
+    localStorage.getItem(
+        "nivel4Reto2"
+    ) === "true";
+
+
+document.getElementById(
+    "puntos"
+).textContent = puntos;
+
+
+actualizar();
+
+
+function comprobarReto1() {
+
+    let codigo =
+        document.getElementById(
+            "reto1"
+        ).value
+        .toLowerCase();
+
+    let resultado =
+        document.getElementById(
+            "resultado1"
+        );
+
+
+    if (
+        codigo.includes("<tr") &&
+        codigo.includes("<td") &&
+        codigo.includes("</td")
+    ) {
+
+        if (!reto1) {
+
+            puntos += 10;
+
+            reto1 = true;
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+            localStorage.setItem(
+                "nivel4Reto1",
+                "true"
+            );
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+        } else {
+
+            resultado.textContent =
+                "✅ Ya completaste este reto.";
+
+        }
+
+        resultado.className =
+            "correcto";
+
+        actualizar();
+
+    } else {
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;tr&gt; y &lt;td&gt;.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+function comprobarReto2() {
+
+    let codigo =
+        document.getElementById(
+            "reto2"
+        ).value
+        .toLowerCase();
+
+    let resultado =
+        document.getElementById(
+            "resultado2"
+        );
+
+
+    if (
+        codigo.includes("<th") &&
+        codigo.includes("</th")
+    ) {
+
+        if (!reto2) {
+
+            puntos += 10;
+
+            reto2 = true;
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+            localStorage.setItem(
+                "nivel4Reto2",
+                "true"
+            );
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+        } else {
+
+            resultado.textContent =
+                "✅ Ya completaste este reto.";
+
+        }
+
+        resultado.className =
+            "correcto";
+
+        actualizar();
+
+    } else {
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;th&gt; y &lt;/th&gt;.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+function actualizar() {
+
+    let completados = 0;
+
+
+    if (reto1) {
+        completados++;
+    }
+
+
+    if (reto2) {
+        completados++;
+    }
+
+
+    document.getElementById(
+        "contador"
+    ).textContent =
+        completados;
+
+
+    if (
+        reto1 &&
+        reto2
+    ) {
+
+        document.getElementById(
+            "final"
+        ).style.display =
+            "block";
+
+    }
+
+}
+
+
+function irNivel5() {
+
+    window.location.href =
+        "nivel5.html";
+
+}
+
+</script></body></html>

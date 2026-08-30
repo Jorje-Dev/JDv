@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aprender | Jorje Dev</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #111827,
+                #1e3a8a,
+                #312e81
+            );
+
+            color: white;
+
+            min-height: 100vh;
+        }
+
+
+        .contenido {
+            max-width: 600px;
+
+            margin: auto;
+        }
+
+
+        .volver {
+            display: inline-block;
+
+            margin-bottom: 25px;
+
+            padding: 10px 16px;
+
+            background-color: #374151;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+        }
+
+
+        .encabezado {
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+
+        .encabezado h1 {
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .encabezado p {
+            font-size: 18px;
+
+            line-height: 1.5;
+        }
+
+
+        .puntos-principal {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 10px 20px;
+
+            border-radius: 20px;
+
+            background-color: #374151;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+
+        .curso {
+            margin: 25px 0;
+
+            padding: 30px 25px;
+
+            border-radius: 25px;
+
+            background-color: #1f2937;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.3);
+
+            text-align: center;
+        }
+
+
+        .curso h2 {
+            font-size: 32px;
+
+            margin: 10px 0 15px;
+        }
+
+
+        .curso p {
+            font-size: 17px;
+
+            line-height: 1.6;
+        }
+
+
+        .nivel {
+            display: inline-block;
+
+            margin: 10px 0 20px;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            background-color: #374151;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        .curso button {
+            display: block;
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background-color: #2563eb;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+        }
+
+
+        .curso button:active {
+            transform: scale(0.97);
+        }
+
+
+        .bloqueado {
+            opacity: 0.7;
+        }
+
+
+        .bloqueado button {
+            background-color: #4b5563;
+        }
+
+
+        @media (max-width: 400px) {
+
+            body {
+                padding: 20px 15px;
+            }
+
+            .encabezado h1 {
+                font-size: 32px;
+            }
+
+            .curso {
+                padding: 25px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="contenido">
+
+
+        <a href="index.html" class="volver">
+            Volver al inicio
+        </a>
+
+
+        <header class="encabezado">
+
+            <h1>Jorje Dev</h1>
+
+            <p>
+                Aprende a programar de una manera
+                fácil, divertida y paso a paso.
+            </p>
+
+            <div class="puntos-principal">
+
+                Puntos:
+                <span id="puntosUsuario">0</span>
+
+            </div>
+
+        </header>
+
+
+        <main>
+
+
+            <div class="curso">
+
+                <h2>HTML</h2>
+
+                <p>
+                    Aprende a construir la estructura
+                    de una página web desde cero.
+                </p>
+
+                <span class="nivel">
+                    Nivel principiante
+                </span>
+
+                <button onclick="window.location.href='nivel1.html'">
+    Empezar HTML
+                </button>
+
+            </div>
+
+
+            <div class="curso bloqueado">
+
+                <h2>CSS</h2>
+
+                <p>
+                    Aprende a darle diseño, colores
+                    y estilo a tus páginas web.
+                </p>
+
+                <span class="nivel">
+                    Próximamente
+                </span>
+
+                <button
+                    onclick="mostrarMensaje()">
+
+                    Próximamente
+
+                </button>
+
+            </div>
+
+
+            <div class="curso bloqueado">
+
+                <h2>JavaScript</h2>
+
+                <p>
+                    Aprende a hacer que tus páginas
+                    sean interactivas.
+                </p>
+
+                <span class="nivel">
+                    Próximamente
+                </span>
+
+                <button
+                    onclick="mostrarMensaje()">
+
+                    Próximamente
+
+                </button>
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+    <script>
+
+
+        let puntosGuardados =
+            Number(
+                localStorage.getItem("puntosJorjeDev")
+            ) || 0;
+
+
+        document.getElementById(
+            "puntosUsuario"
+        ).textContent = puntosGuardados;
+
+
+        function mostrarMensaje() {
+
+            alert(
+                "Este curso estará disponible próximamente."
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

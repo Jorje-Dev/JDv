@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Nivel 6 | Jorje Dev</title><style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:25px 18px 60px;
+    font-family:Arial,sans-serif;
+    color:white;
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top,#92400e,#111827 55%,#020617);
+}
+
+.contenido{
+    max-width:700px;
+    margin:auto;
+}
+
+.volver{
+    display:inline-block;
+    padding:11px 17px;
+
+    color:white;
+    text-decoration:none;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:12px;
+
+    transition:.2s;
+}
+
+.volver:hover{
+    transform:translateX(-3px);
+}
+
+.encabezado{
+    text-align:center;
+    margin:35px 0;
+}
+
+.icono{
+    font-size:70px;
+
+    animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-9px);
+    }
+
+}
+
+h1{
+    font-size:42px;
+    margin:8px 0;
+
+    background:
+    linear-gradient(
+        90deg,
+        #fbbf24,
+        #fb923c,
+        #fbbf24
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitulo{
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+.puntos{
+    display:inline-block;
+
+    margin-top:15px;
+    padding:12px 22px;
+
+    background:rgba(15,23,42,.85);
+
+    border:1px solid #475569;
+
+    border-radius:20px;
+
+    font-weight:bold;
+}
+
+.leccion{
+
+    margin:22px 0;
+    padding:25px;
+
+    background:
+    linear-gradient(
+        145deg,
+        rgba(30,41,59,.96),
+        rgba(15,23,42,.96)
+    );
+
+    border:1px solid #334155;
+
+    border-radius:22px;
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,.3);
+
+}
+
+.leccion h2{
+    margin-top:0;
+}
+
+.leccion p,
+.leccion li{
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+pre{
+
+    padding:17px;
+
+    overflow-x:auto;
+
+    background:#020617;
+
+    border:1px solid #1e293b;
+
+    border-radius:14px;
+
+    color:#fcd34d;
+
+    line-height:1.6;
+}
+
+.demo{
+
+    padding:20px;
+
+    background:#020617;
+
+    border:1px solid #334155;
+
+    border-radius:15px;
+
+    text-align:center;
+}
+
+audio,
+video{
+
+    width:100%;
+
+    max-width:500px;
+
+    margin-top:10px;
+
+    border-radius:12px;
+}
+
+textarea{
+
+    width:100%;
+
+    min-height:130px;
+
+    padding:15px;
+
+    resize:vertical;
+
+    outline:none;
+
+    border:1px solid #334155;
+
+    border-radius:14px;
+
+    background:#020617;
+
+    color:white;
+
+    font-size:16px;
+
+    font-family:monospace;
+}
+
+textarea:focus{
+
+    border-color:#f59e0b;
+
+    box-shadow:
+    0 0 0 3px rgba(245,158,11,.15);
+}
+
+button{
+
+    width:100%;
+
+    margin-top:15px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:13px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        #d97706,
+        #ea580c
+    );
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    filter:brightness(1.1);
+}
+
+.correcto{
+
+    color:#4ade80;
+
+    font-weight:bold;
+}
+
+.ayuda{
+
+    color:#fbbf24;
+
+    font-weight:bold;
+}
+
+.final{
+
+    display:none;
+
+    text-align:center;
+
+    border:2px solid #22c55e;
+
+    background:
+    linear-gradient(
+        145deg,
+        #14532d,
+        #052e16
+    );
+}
+
+.final h2{
+    color:#86efac;
+}
+
+.siguiente{
+
+    background:
+    linear-gradient(
+        90deg,
+        #16a34a,
+        #059669
+    );
+}
+
+</style></head><body><div class="contenido"><a href="aprender.html" class="volver">
+← Volver al mapa
+</a><header class="encabezado"><div class="icono">
+🟠
+</div><h1>
+Nivel 6
+</h1><p class="subtitulo">🎵 Aprende a agregar audio y video
+
+<br>¡Ahora tu página tendrá multimedia!
+
+</p><div class="puntos">⭐ XP:
+<span id="puntos">0</span>
+
+  |  
+
+🎯 Retos:
+<span id="contador">0</span>/2
+
+</div></header><div class="leccion"><h2>
+🎵 Audio en HTML
+</h2><p>Para colocar audio podemos utilizar
+la etiqueta
+
+<strong><audio></strong>.
+
+</p><pre>
+&lt;audio controls&gt;
+
+    &lt;source src="musica.mp3"
+    type="audio/mpeg"&gt;
+
+&lt;/audio&gt;
+</pre><p>El atributo
+<strong>controls</strong>
+permite mostrar los controles
+del reproductor.
+
+</p></div><div class="leccion"><h2>
+🎧 Ejemplo de audio
+</h2><div class="demo"><audio controls><source
+src="https://www.w3schools.com/html/horse.ogg"
+type="audio/ogg">
+
+Tu navegador no puede reproducir audio.
+
+</audio></div></div><div class="leccion"><h2>
+🎯 Reto 1
+</h2><p>Escribe una etiqueta
+<strong><audio></strong>
+que tenga el atributo
+<strong>controls</strong>.
+
+</p><textarea
+id="reto1"
+placeholder="Escribe tu código aquí...">
+</textarea><button onclick="comprobarReto1()">✅ Comprobar reto
+
+</button><p id="resultado1"></p></div><div class="leccion"><h2>
+🎬 Video en HTML
+</h2><p>Para agregar un video utilizamos
+la etiqueta
+
+<strong><video></strong>.
+
+</p><pre>
+&lt;video controls&gt;
+
+    &lt;source src="video.mp4"
+    type="video/mp4"&gt;
+
+&lt;/video&gt;
+</pre></div><div class="leccion"><h2>
+🎬 Ejemplo de video
+</h2><div class="demo"><video controls><source
+src="https://www.w3schools.com/html/mov_bbb.mp4"
+type="video/mp4">
+
+Tu navegador no puede reproducir video.
+
+</video></div></div><div class="leccion"><h2>
+🎯 Reto 2
+</h2><p>Escribe una etiqueta
+<strong><video></strong>
+utilizando
+<strong>controls</strong>.
+
+</p><textarea
+id="reto2"
+placeholder="Escribe tu código aquí...">
+</textarea><button onclick="comprobarReto2()">✅ Comprobar reto
+
+</button><p id="resultado2"></p></div><div
+id="final"
+class="leccion final"><h2>
+🎉 ¡Nivel 6 completado!
+</h2><p>¡Excelente! Ya sabes agregar
+audio y video a tus páginas.
+
+</p><p>⭐ Has conseguido
+<strong>20 XP</strong>.
+
+</p><button
+class="siguiente"
+onclick="irNivel7()">
+
+🚀 Pasar al Nivel 7
+
+</button></div></div><script>
+
+let puntos =
+Number(
+localStorage.getItem(
+"puntosJorjeDev"
+)
+) || 0;
+
+
+let reto1 =
+localStorage.getItem(
+"nivel6Reto1"
+) === "true";
+
+
+let reto2 =
+localStorage.getItem(
+"nivel6Reto2"
+) === "true";
+
+
+document.getElementById(
+"puntos"
+).textContent =
+puntos;
+
+
+actualizar();
+
+
+function comprobarReto1(){
+
+let codigo =
+document.getElementById(
+"reto1"
+).value
+.toLowerCase();
+
+let resultado =
+document.getElementById(
+"resultado1"
+);
+
+
+if(
+
+codigo.includes("<audio") &&
+codigo.includes("controls")
+
+){
+
+if(!reto1){
+
+puntos += 10;
+
+reto1 = true;
+
+localStorage.setItem(
+"puntosJorjeDev",
+puntos
+);
+
+localStorage.setItem(
+"nivel6Reto1",
+"true"
+);
+
+document.getElementById(
+"puntos"
+).textContent =
+puntos;
+
+resultado.textContent =
+"🎉 ¡Correcto! +10 XP";
+
+}else{
+
+resultado.textContent =
+"✅ Ya completaste este reto.";
+
+}
+
+resultado.className =
+"correcto";
+
+actualizar();
+
+}else{
+
+resultado.innerHTML =
+"💡 Pista: utiliza &lt;audio&gt; y controls.";
+
+resultado.className =
+"ayuda";
+
+}
+
+}
+
+
+function comprobarReto2(){
+
+let codigo =
+document.getElementById(
+"reto2"
+).value
+.toLowerCase();
+
+let resultado =
+document.getElementById(
+"resultado2"
+);
+
+
+if(
+
+codigo.includes("<video") &&
+codigo.includes("controls")
+
+){
+
+if(!reto2){
+
+puntos += 10;
+
+reto2 = true;
+
+localStorage.setItem(
+"puntosJorjeDev",
+puntos
+);
+
+localStorage.setItem(
+"nivel6Reto2",
+"true"
+);
+
+document.getElementById(
+"puntos"
+).textContent =
+puntos;
+
+resultado.textContent =
+"🎉 ¡Correcto! +10 XP";
+
+}else{
+
+resultado.textContent =
+"✅ Ya completaste este reto.";
+
+}
+
+resultado.className =
+"correcto";
+
+actualizar();
+
+}else{
+
+resultado.innerHTML =
+"💡 Pista: utiliza &lt;video&gt; y controls.";
+
+resultado.className =
+"ayuda";
+
+}
+
+}
+
+
+function actualizar(){
+
+let completados = 0;
+
+if(reto1){
+completados++;
+}
+
+if(reto2){
+completados++;
+}
+
+document.getElementById(
+"contador"
+).textContent =
+completados;
+
+
+if(reto1 && reto2){
+
+document.getElementById(
+"final"
+).style.display =
+"block";
+
+}
+
+}
+
+
+function irNivel7(){
+
+window.location.href =
+"nivel7.html";
+
+}
+
+</script></body></html>

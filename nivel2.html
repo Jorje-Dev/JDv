@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Nivel 2 | Jorje Dev</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    margin:0;
+
+    min-height:100vh;
+
+    font-family:Arial,sans-serif;
+
+    color:white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #78350f,
+            #0f172a 55%,
+            #020617
+        );
+
+}
+
+/* CONTENEDOR */
+
+.contenido{
+
+    width:100%;
+
+    max-width:700px;
+
+    margin:auto;
+
+    padding:20px 18px 70px;
+
+}
+
+/* VOLVER */
+
+.volver{
+
+    display:inline-block;
+
+    padding:11px 16px;
+
+    border-radius:13px;
+
+    color:white;
+
+    text-decoration:none;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    transition:.2s;
+
+}
+
+.volver:hover{
+
+    transform:translateX(-4px);
+
+    background:rgba(255,255,255,.14);
+
+}
+
+/* ENCABEZADO */
+
+.encabezado{
+
+    text-align:center;
+
+    margin:35px 0;
+
+}
+
+.logo{
+
+    font-size:70px;
+
+    animation:
+        flotar 3s ease-in-out infinite;
+
+}
+
+@keyframes flotar{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-9px);
+    }
+
+}
+
+.encabezado h1{
+
+    margin:8px 0;
+
+    font-size:42px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #facc15,
+            #fb923c,
+            #fde047
+        );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+.subtitulo{
+
+    color:#cbd5e1;
+
+}
+
+/* XP */
+
+.xp{
+
+    margin:25px auto;
+
+    padding:16px;
+
+    max-width:450px;
+
+    background:
+        rgba(15,23,42,.9);
+
+    border:1px solid #334155;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.3);
+
+}
+
+.xp-texto{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:10px;
+
+    font-weight:bold;
+
+}
+
+.barra{
+
+    height:10px;
+
+    background:#1e293b;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.progreso{
+
+    height:100%;
+
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ca8a04,
+            #f59e0b,
+            #fde047
+        );
+
+    transition:
+        width .6s ease;
+
+}
+
+/* TARJETAS */
+
+.leccion{
+
+    margin:20px 0;
+
+    padding:24px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,41,59,.96),
+            rgba(15,23,42,.96)
+        );
+
+    border:1px solid #334155;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.3);
+
+}
+
+.leccion h2{
+
+    margin-top:0;
+
+}
+
+.leccion p{
+
+    color:#cbd5e1;
+
+    line-height:1.6;
+
+}
+
+/* CODIGO */
+
+.codigo{
+
+    margin-top:15px;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:#020617;
+
+    border:1px solid #334155;
+
+    color:#fde047;
+
+    font-family:monospace;
+
+    line-height:1.7;
+
+    overflow-x:auto;
+
+}
+
+/* RETOS */
+
+.reto{
+
+    border:2px solid #a16207;
+
+}
+
+.pregunta{
+
+    color:white !important;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+}
+
+/* EDITOR */
+
+textarea{
+
+    width:100%;
+
+    min-height:140px;
+
+    resize:vertical;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    border:1px solid #475569;
+
+    outline:none;
+
+    background:#020617;
+
+    color:#fde047;
+
+    font-family:monospace;
+
+    font-size:15px;
+
+    line-height:1.5;
+
+}
+
+textarea:focus{
+
+    border-color:#f59e0b;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(245,158,11,.15);
+
+}
+
+/* BOTONES */
+
+.boton{
+
+    width:100%;
+
+    margin-top:14px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b45309,
+            #ea580c
+        );
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+
+}
+
+.boton:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(245,158,11,.25);
+
+}
+
+/* RESULTADOS */
+
+.correcto{
+
+    color:#4ade80;
+
+    font-weight:bold;
+
+}
+
+.ayuda{
+
+    color:#facc15;
+
+    font-weight:bold;
+
+}
+
+/* FINAL */
+
+.final{
+
+    text-align:center;
+
+    border:2px solid #f59e0b;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(120,53,15,.8),
+            rgba(15,23,42,.95)
+        );
+
+}
+
+.final h2{
+
+    font-size:27px;
+
+}
+
+#pasarNivel3{
+
+    display:none;
+
+}
+
+/* MOVIL */
+
+@media(max-width:500px){
+
+    .encabezado h1{
+        font-size:34px;
+    }
+
+    .logo{
+        font-size:58px;
+    }
+
+    .leccion{
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenido">
+
+
+<a
+    href="aprender.html"
+    class="volver">
+
+    ← Volver al mapa
+
+</a>
+
+
+<header class="encabezado">
+
+    <div class="logo">
+        🟡🐵💻
+    </div>
+
+    <h1>
+        NIVEL 2
+    </h1>
+
+    <p class="subtitulo">
+        🧭 Explorador HTML
+    </p>
+
+
+    <div class="xp">
+
+        <div class="xp-texto">
+
+            <span>⭐ XP</span>
+
+            <span id="puntos">
+                0
+            </span>
+
+        </div>
+
+        <div class="barra">
+
+            <div
+                id="progreso"
+                class="progreso">
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- LISTAS -->
+
+<section class="leccion">
+
+    <h2>
+        📋 Las listas
+    </h2>
+
+    <p>
+        Las listas sirven para organizar
+        información dentro de una página.
+    </p>
+
+    <p>
+        Una lista sin orden utiliza
+        <strong>&lt;ul&gt;</strong>.
+        Cada elemento utiliza
+        <strong>&lt;li&gt;</strong>.
+    </p>
+
+    <div class="codigo">
+
+        &lt;ul&gt;<br>
+
+        &nbsp;&nbsp;&lt;li&gt;HTML&lt;/li&gt;<br>
+
+        &nbsp;&nbsp;&lt;li&gt;CSS&lt;/li&gt;<br>
+
+        &nbsp;&nbsp;&lt;li&gt;JavaScript&lt;/li&gt;<br>
+
+        &lt;/ul&gt;
+
+    </div>
+
+</section>
+
+
+<!-- RETO 1 -->
+
+<section class="leccion reto">
+
+    <h2>
+        🎯 Misión 1
+    </h2>
+
+    <p class="pregunta">
+
+        Crea un elemento de lista
+        utilizando &lt;li&gt;.
+
+    </p>
+
+    <textarea
+        id="reto1"
+        placeholder="Ejemplo: <li>Mi elemento</li>">
+    </textarea>
+
+    <button
+        class="boton"
+        onclick="comprobarReto1()">
+
+        🚀 Comprobar misión
+
+    </button>
+
+    <p
+        id="resultado1">
+    </p>
+
+</section>
+
+
+<!-- ENLACES -->
+
+<section class="leccion">
+
+    <h2>
+        🔗 Los enlaces
+    </h2>
+
+    <p>
+        Los enlaces permiten llevar al
+        usuario a otra página.
+    </p>
+
+    <div class="codigo">
+
+        &lt;a href="https://ejemplo.com"&gt;<br>
+
+        &nbsp;&nbsp;Visitar página<br>
+
+        &lt;/a&gt;
+
+    </div>
+
+    <p>
+        El atributo
+        <strong>href</strong>
+        contiene la dirección.
+    </p>
+
+</section>
+
+
+<!-- RETO 2 -->
+
+<section class="leccion reto">
+
+    <h2>
+        🎯 Misión 2
+    </h2>
+
+    <p class="pregunta">
+
+        Crea un enlace utilizando
+        &lt;a&gt; y <strong>href</strong>.
+
+    </p>
+
+    <textarea
+        id="reto2"
+        placeholder='Ejemplo: <a href="https://ejemplo.com">Visitar</a>'>
+    </textarea>
+
+    <button
+        class="boton"
+        onclick="comprobarReto2()">
+
+        🚀 Comprobar misión
+
+    </button>
+
+    <p
+        id="resultado2">
+    </p>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section
+    id="pasarNivel3"
+    class="leccion final">
+
+    <h2>
+        🏆 ¡Nivel 2 completado!
+    </h2>
+
+    <p>
+        Ya sabes organizar información
+        y conectar páginas.
+    </p>
+
+    <p>
+        ⭐ Has conseguido experiencia
+        como explorador HTML.
+    </p>
+
+    <button
+        class="boton"
+        onclick="irNivel3()">
+
+        🔴 Pasar al Nivel 3
+
+    </button>
+
+</section>
+
+
+</div>
+
+
+<script>
+
+
+/* XP */
+
+let puntos =
+
+    Number(
+        localStorage.getItem(
+            "puntosJorjeDev"
+        )
+    ) || 0;
+
+
+/* RETOS */
+
+let reto1 =
+
+    localStorage.getItem(
+        "nivel2Reto1"
+    ) === "true";
+
+
+let reto2 =
+
+    localStorage.getItem(
+        "nivel2Reto2"
+    ) === "true";
+
+
+/* MOSTRAR XP */
+
+document.getElementById(
+    "puntos"
+).textContent = puntos;
+
+
+/* RETO 1 */
+
+function comprobarReto1(){
+
+    let codigo =
+
+        document.getElementById(
+            "reto1"
+        ).value
+        .toLowerCase()
+        .trim();
+
+
+    let resultado =
+
+        document.getElementById(
+            "resultado1"
+        );
+
+
+    if(
+
+        codigo.includes("<li>") &&
+
+        codigo.includes("</li>")
+
+    ){
+
+        if(!reto1){
+
+            puntos += 10;
+
+            reto1 = true;
+
+
+            localStorage.setItem(
+
+                "puntosJorjeDev",
+
+                puntos
+
+            );
+
+
+            localStorage.setItem(
+
+                "nivel2Reto1",
+
+                "true"
+
+            );
+
+        }
+
+
+        resultado.textContent =
+            "🎉 ¡Misión completada! +10 XP";
+
+
+        resultado.className =
+            "correcto";
+
+
+        document.getElementById(
+            "puntos"
+        ).textContent = puntos;
+
+
+        actualizar();
+
+    }
+
+    else{
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;li&gt; y &lt;/li&gt;.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* RETO 2 */
+
+function comprobarReto2(){
+
+    let codigo =
+
+        document.getElementById(
+            "reto2"
+        ).value
+        .toLowerCase()
+        .trim();
+
+
+    let resultado =
+
+        document.getElementById(
+            "resultado2"
+        );
+
+
+    if(
+
+        codigo.includes("<a") &&
+
+        codigo.includes("href")
+
+    ){
+
+        if(!reto2){
+
+            puntos += 10;
+
+            reto2 = true;
+
+
+            localStorage.setItem(
+
+                "puntosJorjeDev",
+
+                puntos
+
+            );
+
+
+            localStorage.setItem(
+
+                "nivel2Reto2",
+
+                "true"
+
+            );
+
+        }
+
+
+        resultado.textContent =
+            "🎉 ¡Misión completada! +10 XP";
+
+
+        resultado.className =
+            "correcto";
+
+
+        document.getElementById(
+            "puntos"
+        ).textContent = puntos;
+
+
+        actualizar();
+
+    }
+
+    else{
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;a&gt; y href.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* ACTUALIZAR */
+
+function actualizar(){
+
+    let completados = 0;
+
+
+    if(reto1)
+        completados++;
+
+
+    if(reto2)
+        completados++;
+
+
+    let porcentaje =
+
+        (completados / 2) * 100;
+
+
+    document.getElementById(
+        "progreso"
+    ).style.width =
+
+        porcentaje + "%";
+
+
+    if(
+
+        reto1 &&
+        reto2
+
+    ){
+
+        document.getElementById(
+            "pasarNivel3"
+        ).style.display =
+            "block";
+
+    }
+
+}
+
+
+/* NIVEL 3 */
+
+function irNivel3(){
+
+    window.location.href =
+        "nivel3.html";
+
+}
+
+
+actualizar();
+
+</script>
+
+
+</body>
+
+</html>

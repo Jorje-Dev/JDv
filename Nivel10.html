@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Nivel 10 | Jorje Dev</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 25px 18px;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #312e81,
+                    #111827 55%,
+                    #020617
+                );
+
+        }
+
+        .contenido {
+
+            max-width: 700px;
+
+            margin: auto;
+
+        }
+
+        .volver {
+
+            display: inline-block;
+
+            padding: 10px 16px;
+
+            color: white;
+
+            text-decoration: none;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            border-radius: 12px;
+
+            transition: 0.2s;
+
+        }
+
+        .volver:hover {
+
+            transform:
+                translateX(-3px);
+
+            background:
+                rgba(255,255,255,0.15);
+
+        }
+
+        .encabezado {
+
+            text-align: center;
+
+            margin: 35px 0;
+
+        }
+
+        .icono {
+
+            font-size: 70px;
+
+            animation:
+                flotar 3s
+                ease-in-out infinite;
+
+        }
+
+        @keyframes flotar {
+
+            0%,100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(-9px);
+            }
+
+        }
+
+        h1 {
+
+            font-size: 42px;
+
+            margin: 8px 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #818cf8,
+                    #c084fc,
+                    #22d3ee
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+        }
+
+        .descripcion {
+
+            color: #cbd5e1;
+
+            line-height: 1.6;
+
+        }
+
+        .puntos {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 12px 22px;
+
+            background:
+                rgba(15,23,42,0.85);
+
+            border:
+                1px solid #4338ca;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+        }
+
+        .contador {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+
+            color: #c4b5fd;
+
+            font-weight: bold;
+
+        }
+
+        .leccion {
+
+            padding: 25px;
+
+            margin: 22px 0;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(30,41,59,0.96),
+                    rgba(49,46,129,0.65)
+                );
+
+            border:
+                1px solid #4338ca;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,0,0,0.35);
+
+        }
+
+        .leccion h2 {
+
+            margin-top: 0;
+
+        }
+
+        .leccion p {
+
+            color: #cbd5e1;
+
+            line-height: 1.6;
+
+        }
+
+        pre {
+
+            padding: 18px;
+
+            overflow-x: auto;
+
+            background:
+                #020617;
+
+            border:
+                1px solid #3730a3;
+
+            border-radius: 14px;
+
+            color: #c4b5fd;
+
+            font-family:
+                monospace;
+
+            line-height: 1.5;
+
+        }
+
+        /* MULTIMEDIA */
+
+        .multimedia {
+
+            padding: 20px;
+
+            margin-top: 18px;
+
+            background:
+                #020617;
+
+            border-radius: 16px;
+
+            border:
+                1px solid #3730a3;
+
+        }
+
+        .multimedia audio,
+        .multimedia video {
+
+            width: 100%;
+
+            margin-top: 10px;
+
+        }
+
+        textarea {
+
+            width: 100%;
+
+            min-height: 140px;
+
+            padding: 15px;
+
+            resize: vertical;
+
+            background:
+                #020617;
+
+            color: white;
+
+            border:
+                1px solid #4338ca;
+
+            border-radius: 14px;
+
+            outline: none;
+
+            font-size: 15px;
+
+            font-family:
+                monospace;
+
+        }
+
+        textarea:focus {
+
+            border-color:
+                #818cf8;
+
+            box-shadow:
+                0 0 12px
+                rgba(129,140,248,0.25);
+
+        }
+
+        button {
+
+            width: 100%;
+
+            margin-top: 14px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4f46e5,
+                    #9333ea
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+        button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(99,102,241,0.35);
+
+        }
+
+        .correcto {
+
+            padding: 12px;
+
+            color: #86efac;
+
+            background:
+                rgba(22,101,52,0.2);
+
+            border-radius: 12px;
+
+            font-weight: bold;
+
+        }
+
+        .ayuda {
+
+            padding: 12px;
+
+            color: #fde68a;
+
+            background:
+                rgba(146,64,14,0.2);
+
+            border-radius: 12px;
+
+            font-weight: bold;
+
+        }
+
+        .final {
+
+            text-align: center;
+
+            border:
+                2px solid #6366f1;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #312e81,
+                    #1e1b4b
+                );
+
+        }
+
+        .final h2 {
+
+            font-size: 30px;
+
+        }
+
+        .trofeo {
+
+            font-size: 65px;
+
+            animation:
+                aparecer 1s ease;
+
+        }
+
+        @keyframes aparecer {
+
+            from {
+
+                transform:
+                    scale(0);
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                transform:
+                    scale(1);
+
+                opacity: 1;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenido">
+
+
+    <a
+        href="aprender.html"
+        class="volver">
+
+        ← Volver a aprender
+
+    </a>
+
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+        <div class="icono">
+            🎬
+        </div>
+
+        <h1>
+            Nivel 10
+        </h1>
+
+        <p class="descripcion">
+
+            🎥 Multimedia HTML
+
+            <br>
+
+            Aprende a agregar
+            audio y video
+            a tus páginas.
+
+        </p>
+
+
+        <div class="puntos">
+
+            ⭐ XP:
+            <span id="puntos">0</span>
+
+        </div>
+
+    </header>
+
+
+    <div class="contador">
+
+        🎯 Retos completados:
+        <span id="contador">0</span>/2
+
+    </div>
+
+
+    <!-- AUDIO -->
+
+    <div class="leccion">
+
+        <h2>
+            🔊 Audio
+        </h2>
+
+        <p>
+
+            HTML permite agregar
+            archivos de audio usando
+            la etiqueta
+            <strong>&lt;audio&gt;</strong>.
+
+        </p>
+
+
+        <pre>
+&lt;audio controls&gt;
+
+    &lt;source
+        src="musica.mp3"
+        type="audio/mpeg"&gt;
+
+&lt;/audio&gt;
+        </pre>
+
+
+        <div class="multimedia">
+
+            <p>
+                🎧 Ejemplo de reproductor:
+            </p>
+
+            <audio controls>
+
+                <source
+                    src=""
+                    type="audio/mpeg">
+
+                Tu navegador no puede
+                reproducir este audio.
+
+            </audio>
+
+        </div>
+
+    </div>
+
+
+    <!-- VIDEO -->
+
+    <div class="leccion">
+
+        <h2>
+            🎥 Video
+        </h2>
+
+        <p>
+
+            Para mostrar un video
+            utilizamos
+            <strong>&lt;video&gt;</strong>.
+
+        </p>
+
+
+        <pre>
+&lt;video controls&gt;
+
+    &lt;source
+        src="video.mp4"
+        type="video/mp4"&gt;
+
+&lt;/video&gt;
+        </pre>
+
+
+        <div class="multimedia">
+
+            <p>
+                📺 Ejemplo:
+            </p>
+
+            <video controls>
+
+                <source
+                    src=""
+                    type="video/mp4">
+
+                Tu navegador no puede
+                reproducir este video.
+
+            </video>
+
+        </div>
+
+    </div>
+
+
+    <!-- RETO 1 -->
+
+    <div class="leccion">
+
+        <h2>
+            🎯 Reto 1
+        </h2>
+
+        <p>
+
+            Escribe una etiqueta
+            <strong>&lt;audio&gt;</strong>
+            que tenga el atributo
+            <strong>controls</strong>.
+
+        </p>
+
+
+        <textarea
+            id="reto1"
+            placeholder="Escribe tu código aquí...">
+        </textarea>
+
+
+        <button
+            onclick="comprobarReto1()">
+
+            ✅ Comprobar reto 1
+
+        </button>
+
+
+        <p id="resultado1"></p>
+
+    </div>
+
+
+    <!-- VIDEO + AUDIO -->
+
+    <div class="leccion">
+
+        <h2>
+            🧩 Combinar multimedia
+        </h2>
+
+        <p>
+
+            Una página puede tener
+            diferentes elementos
+            multimedia al mismo tiempo.
+
+        </p>
+
+
+        <pre>
+&lt;audio controls&gt;
+    ...
+&lt;/audio&gt;
+
+&lt;video controls&gt;
+    ...
+&lt;/video&gt;
+        </pre>
+
+    </div>
+
+
+    <!-- RETO 2 -->
+
+    <div class="leccion">
+
+        <h2>
+            🎯 Reto 2
+        </h2>
+
+        <p>
+
+            Crea un elemento
+            <strong>&lt;video&gt;</strong>
+            que tenga:
+
+            <br><br>
+
+            🎥 La etiqueta
+            <strong>&lt;video&gt;</strong>
+
+            <br>
+
+            🎮 El atributo
+            <strong>controls</strong>
+
+            <br>
+
+            📦 Una etiqueta
+            <strong>&lt;source&gt;</strong>
+
+        </p>
+
+
+        <textarea
+            id="reto2"
+            placeholder="Escribe tu código aquí...">
+        </textarea>
+
+
+        <button
+            onclick="comprobarReto2()">
+
+            🚀 Comprobar reto 2
+
+        </button>
+
+
+        <p id="resultado2"></p>
+
+    </div>
+
+
+    <!-- FINAL -->
+
+    <div class="leccion final">
+
+        <div class="trofeo">
+            🏆
+        </div>
+
+        <h2>
+            ¡Llegaste al Nivel 10!
+        </h2>
+
+
+        <p id="mensajeFinal">
+
+            Completa los dos retos
+            para terminar esta etapa.
+
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* XP */
+
+let puntos =
+    Number(
+        localStorage.getItem(
+            "puntosJorjeDev"
+        )
+    ) || 0;
+
+
+/* RETOS */
+
+let reto1 =
+    localStorage.getItem(
+        "nivel10Reto1"
+    ) === "true";
+
+
+let reto2 =
+    localStorage.getItem(
+        "nivel10Reto2"
+    ) === "true";
+
+
+document.getElementById(
+    "puntos"
+).textContent = puntos;
+
+
+/* ACTUALIZAR */
+
+actualizar();
+
+
+/* RETO 1 */
+
+function comprobarReto1() {
+
+    let codigo =
+        document
+        .getElementById("reto1")
+        .value
+        .toLowerCase();
+
+
+    let resultado =
+        document.getElementById(
+            "resultado1"
+        );
+
+
+    if (
+
+        codigo.includes("<audio")
+
+        &&
+
+        codigo.includes("controls")
+
+    ) {
+
+
+        if (!reto1) {
+
+            puntos += 10;
+
+            reto1 = true;
+
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+
+            localStorage.setItem(
+                "nivel10Reto1",
+                "true"
+            );
+
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+        }
+
+        else {
+
+            resultado.textContent =
+                "✅ Ya completaste este reto.";
+
+        }
+
+
+        resultado.className =
+            "correcto";
+
+
+        actualizar();
+
+    }
+
+    else {
+
+        resultado.innerHTML =
+            "💡 Pista: utiliza &lt;audio&gt; y el atributo controls.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* RETO 2 */
+
+function comprobarReto2() {
+
+    let codigo =
+        document
+        .getElementById("reto2")
+        .value
+        .toLowerCase();
+
+
+    let resultado =
+        document.getElementById(
+            "resultado2"
+        );
+
+
+    if (
+
+        codigo.includes("<video")
+
+        &&
+
+        codigo.includes("controls")
+
+        &&
+
+        codigo.includes("<source")
+
+    ) {
+
+
+        if (!reto2) {
+
+            puntos += 10;
+
+            reto2 = true;
+
+
+            localStorage.setItem(
+                "puntosJorjeDev",
+                puntos
+            );
+
+
+            localStorage.setItem(
+                "nivel10Reto2",
+                "true"
+            );
+
+
+            document.getElementById(
+                "puntos"
+            ).textContent = puntos;
+
+
+            resultado.textContent =
+                "🎉 ¡Correcto! +10 XP";
+
+        }
+
+        else {
+
+            resultado.textContent =
+                "✅ Ya completaste este reto.";
+
+        }
+
+
+        resultado.className =
+            "correcto";
+
+
+        actualizar();
+
+    }
+
+    else {
+
+        resultado.innerHTML =
+            "💡 Pista: necesitas &lt;video&gt;, controls y &lt;source&gt;.";
+
+        resultado.className =
+            "ayuda";
+
+    }
+
+}
+
+
+/* ACTUALIZAR */
+
+function actualizar() {
+
+    let completados = 0;
+
+
+    if (reto1)
+        completados++;
+
+
+    if (reto2)
+        completados++;
+
+
+    document.getElementById(
+        "contador"
+    ).textContent =
+        completados;
+
+
+    if (
+        reto1 &&
+        reto2
+    ) {
+
+        document.getElementById(
+            "mensajeFinal"
+        ).innerHTML =
+
+            "🎉 ¡FELICITACIONES!<br><br>" +
+
+            "🏆 Completaste los 10 niveles " +
+            "de la primera etapa de Jorje Dev.<br><br>" +
+
+            "🔥 Ya tienes una buena base " +
+            "de HTML.";
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

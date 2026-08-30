@@ -1,0 +1,218 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* PÁGINA PRINCIPAL */
+
+.inicio {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #1e3a8a,
+        #312e81
+    );
+
+    color: white;
+
+    text-align: center;
+}
+
+
+.hero {
+
+    width: 100%;
+
+    max-width: 500px;
+
+}
+
+
+.logo {
+
+    font-size: 80px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.hero h1 {
+
+    font-size: 50px;
+
+    margin: 0 0 15px;
+
+}
+
+
+.subtitulo {
+
+    font-size: 19px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+
+}
+
+
+.hero button {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: * {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+/* INICIO */
+
+.inicio {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        135deg,
+        #111827,
+        #1e3a8a,
+        #312e81
+    );
+
+    color: white;
+
+    text-align: center;
+
+}
+
+
+.hero {
+
+    width: 100%;
+
+    max-width: 500px;
+
+}
+
+
+.logo {
+
+    font-size: 80px;
+
+}
+
+
+.hero h1 {
+
+    font-size: 50px;
+
+    margin: 10px 0;
+
+}
+
+
+.subtitulo {
+
+    font-size: 19px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+
+}
+
+
+.hero button {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background-color: #2563eb;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+
+.hero button:active {
+
+    transform: scale(0.97);
+
+};
+
+}
+
+
+.hero button:active {
+
+    transform: scale(0.97);
+
+}
+
+
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .logo {
+        font-size: 65px;
+    }
+
+}
